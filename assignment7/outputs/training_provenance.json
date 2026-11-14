@@ -1,0 +1,10 @@
+{
+  "mode": "imported_existing_trained_checkpoint",
+  "source": "../assignment4/outputs/augmented/best_model.pt",
+  "sha256": "15706dab6e4355192449fff38097d9d35d8fdde386dd85a2efd2c8ce356b059e",
+  "checkpoint_epoch": 10,
+  "validation_accuracy": 0.9964,
+  "augmentation": true,
+  "training_seed": 42,
+  "note": "Trained previously in assignment4; not retrained in assignment7."
+}
