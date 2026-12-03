@@ -18,7 +18,7 @@
 \setbeamertemplate{itemize item}{\small\textbullet}
 \setbeamertemplate{footline}{\hspace{0.5cm}\scriptsize PPO to GRPO\hfill Theoretical and Algorithmic Study\hfill\insertframenumber/\inserttotalframenumber\hspace{0.5cm}\vspace{0.2cm}}
 \setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
-\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdftitle={From PPO to GRPO: A Theoretical and Algorithmic Study},pdfauthor={}}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdftitle={From PPO to GRPO: A Theoretical and Algorithmic Study},pdfauthor={Yu Wang}}
 \input{source_link.tex}
 \input{../results/slide_metrics.tex}
 \input{../results/training/slide_metrics.tex}
@@ -29,7 +29,9 @@
 \newcommand{\source}[1]{\par\vspace{0.1cm}{\tiny\color{Teal}#1}}
 \title{From PPO to GRPO}
 \subtitle{A Theoretical and Algorithmic Study}
-\date{Graduate Artificial Intelligence\quad Mini Research Problem}
+\author{Yu Wang}
+\institute{Sofia University}
+\date{December 2026}
 
 \begin{document}
 
@@ -42,7 +44,11 @@
 {\Large A Theoretical and Algorithmic Study}\par
 \vspace{0.65cm}
 {\large What changes when a group replaces the critic?}\par
-\vspace{0.8cm}
+\vspace{0.35cm}
+{\normalsize Yu Wang\quad\textbar\quad Sofia University}\par
+\vspace{0.15cm}
+{\small Artificial Intelligence\hfill December 2026}\par
+\vspace{0.25cm}
 \rule{\textwidth}{0.5pt}\par
 \small Graduate Artificial Intelligence\hfill Mini Research Problem
 \source{Categorical analysis plus actual bandit and MuJoCo training. No LLM fine-tuning or universal ranking claims.}
@@ -306,7 +312,7 @@ Reacher: \ReacherPPO{} / \ReacherGrouped.
 \par\medskip
 PPO / GRPO-style; 20 test resets per model.
 \par\medskip
-\href{run:../results/mujoco_training/index.html}{\color{Teal}\textbf{Open before/after videos}}
+\href{https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results/mujoco_training}{\color{Teal}\textbf{Before/after media (GitHub)}}
 \end{columns}
 \vspace{0.12cm}
 \small\alert{Pendulum cap: 200 steps. Reacher improves modestly; not claimed solved.}
@@ -350,7 +356,8 @@ with changing policies and KL regularization.
 \end{itemize}
 \vspace{0.15cm}
 \ProjectSourceLink\quad $\vert$\quad
-\href{run:../docs/theoretical_analysis.md}{Full analysis and proofs}\par
+\href{https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/docs/theoretical_analysis.md}{Full analysis and proofs}\quad $\vert$\quad
+\href{https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results}{Experiment results}\par
 \medskip
 \scriptsize\ProjectSourceStatus\par
 \href{https://github.com/deepseek-ai/DeepSeek-Math}{Official upstream DeepSeek-Math repository (not this project's source)}.

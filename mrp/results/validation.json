@@ -8,7 +8,7 @@
         "slide": 1,
         "width": 453.5400085449219,
         "height": 255.1199951171875,
-        "text_spans": 10,
+        "text_spans": 15,
         "out_of_bounds": [],
         "links": []
       },
@@ -97,10 +97,11 @@
         "slide": 10,
         "width": 453.5400085449219,
         "height": 255.1199951171875,
-        "text_spans": 55,
+        "text_spans": 56,
         "out_of_bounds": [],
         "links": [
-          "../results/mujoco_training/index.html"
+          "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results/mujoco_training",
+          "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results/mujoco_training"
         ]
       },
       {
@@ -115,7 +116,7 @@
         "slide": 12,
         "width": 453.5400085449219,
         "height": 255.1199951171875,
-        "text_spans": 44,
+        "text_spans": 46,
         "out_of_bounds": [],
         "links": [
           "https://link.springer.com/article/10.1007/BF00992696",
@@ -124,14 +125,22 @@
           "https://arxiv.org/abs/1707.06347",
           "https://arxiv.org/abs/2402.03300",
           "https://arxiv.org/abs/2402.14740",
-          "../src/policy_gradient.py",
-          "../docs/theoretical_analysis.md",
+          "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp",
+          "https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/docs/theoretical_analysis.md",
+          "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results",
           "https://github.com/deepseek-ai/DeepSeek-Math"
         ]
       }
     ],
-    "has_local_source": true,
-    "public_project_url": "pending",
+    "author": "Yu Wang",
+    "has_local_source": false,
+    "public_project_url": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp",
+    "required_public_links": {
+      "source": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp",
+      "analysis": "https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/docs/theoretical_analysis.md",
+      "results": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results",
+      "media": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results/mujoco_training"
+    },
     "rendered_pages": 12
   },
   "reproducibility": {
@@ -142,5 +151,153 @@
       "slide_metrics.tex": "1746cfaeccabbace1d734609ca3e60e73b26b50a3207fca3de3a4e4ac16eff28",
       "verification.md": "1864d34ada0e7e91d6091c10ece73eebaff52511dac7e142dab9a8d70b201434"
     }
-  }
+  },
+  "reproducibility_evidence": "Retained historical verification; not rerun during submission preparation.",
+  "http_checks": [
+    {
+      "url": "https://arxiv.org/abs/1506.02438",
+      "status": 200,
+      "resolved": "https://arxiv.org/abs/1506.02438",
+      "accessible": true
+    },
+    {
+      "url": "https://arxiv.org/abs/1707.06347",
+      "status": 200,
+      "resolved": "https://arxiv.org/abs/1707.06347",
+      "accessible": true
+    },
+    {
+      "url": "https://arxiv.org/abs/2402.03300",
+      "status": 200,
+      "resolved": "https://arxiv.org/abs/2402.03300",
+      "accessible": true
+    },
+    {
+      "url": "https://arxiv.org/abs/2402.14740",
+      "status": 200,
+      "resolved": "https://arxiv.org/abs/2402.14740",
+      "accessible": true
+    },
+    {
+      "url": "https://arxiv.org/html/1506.02438v6",
+      "status": 200,
+      "resolved": "https://arxiv.org/html/1506.02438v6",
+      "accessible": true
+    },
+    {
+      "url": "https://arxiv.org/html/2402.03300v3",
+      "status": 200,
+      "resolved": "https://arxiv.org/html/2402.03300v3",
+      "accessible": true
+    },
+    {
+      "url": "https://arxiv.org/html/2402.14740v2",
+      "status": 200,
+      "resolved": "https://arxiv.org/html/2402.14740v2",
+      "accessible": true
+    },
+    {
+      "url": "https://arxiv.org/pdf/1707.06347v2",
+      "status": 200,
+      "resolved": "https://arxiv.org/pdf/1707.06347v2",
+      "accessible": true
+    },
+    {
+      "url": "https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/docs/theoretical_analysis.md",
+      "status": 200,
+      "resolved": "https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/docs/theoretical_analysis.md",
+      "accessible": true
+    },
+    {
+      "url": "https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/presentation/presentation.pdf",
+      "status": 200,
+      "resolved": "https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/presentation/presentation.pdf",
+      "accessible": true
+    },
+    {
+      "url": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp",
+      "status": 200,
+      "resolved": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp",
+      "accessible": true
+    },
+    {
+      "url": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results",
+      "status": 200,
+      "resolved": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results",
+      "accessible": true
+    },
+    {
+      "url": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results/mujoco_training",
+      "status": 200,
+      "resolved": "https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp/results/mujoco_training",
+      "accessible": true
+    },
+    {
+      "url": "https://github.com/deepseek-ai/DeepSeek-Math",
+      "status": 200,
+      "resolved": "https://github.com/deepseek-ai/DeepSeek-Math",
+      "accessible": true
+    },
+    {
+      "url": "https://gymnasium.farama.org/v1.0.0/environments/mujoco/inverted_pendulum/",
+      "status": 200,
+      "resolved": "https://gymnasium.farama.org/v1.0.0/environments/mujoco/inverted_pendulum/",
+      "accessible": true
+    },
+    {
+      "url": "https://gymnasium.farama.org/v1.0.0/environments/mujoco/reacher/",
+      "status": 200,
+      "resolved": "https://gymnasium.farama.org/v1.0.0/environments/mujoco/reacher/",
+      "accessible": true
+    },
+    {
+      "url": "https://joschu.net/blog/kl-approx.html",
+      "status": null,
+      "accessible": false,
+      "error": "<urlopen error [Errno 54] Connection reset by peer>"
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/BF00992696",
+      "status": 200,
+      "resolved": "https://link.springer.com/article/10.1007/BF00992696?error=cookies_not_supported&code=8c20f686-5255-4aeb-b5a7-7d5cc8e18b49",
+      "accessible": true
+    },
+    {
+      "url": "https://mujoco.readthedocs.io/en/3.2.7/computation/",
+      "status": 200,
+      "resolved": "https://mujoco.readthedocs.io/en/3.2.7/computation/",
+      "accessible": true
+    },
+    {
+      "url": "https://people.cs.umass.edu/~barto/courses/cs687/williams92simple.pdf",
+      "status": 200,
+      "resolved": "https://people.cs.umass.edu/~barto/courses/cs687/williams92simple.pdf",
+      "accessible": true
+    },
+    {
+      "url": "https://proceedings.mlr.press/v37/schulman15.html",
+      "status": 200,
+      "resolved": "https://proceedings.mlr.press/v37/schulman15.html",
+      "accessible": true
+    },
+    {
+      "url": "https://proceedings.mlr.press/v37/schulman15.pdf",
+      "status": 200,
+      "resolved": "https://proceedings.mlr.press/v37/schulman15.pdf",
+      "accessible": true
+    },
+    {
+      "url": "https://stable-baselines3.readthedocs.io/en/v2.4.1/modules/ppo.html",
+      "status": 200,
+      "resolved": "https://stable-baselines3.readthedocs.io/en/v2.4.1/modules/ppo.html",
+      "accessible": true
+    },
+    {
+      "url": "https://tectonic-typesetting.github.io/",
+      "status": 200,
+      "resolved": "https://tectonic-typesetting.github.io/",
+      "accessible": true
+    }
+  ],
+  "pdf_http_failures": []
 }

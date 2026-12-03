@@ -44,6 +44,10 @@ def check_pdf() -> Dict[str, Any]:
     pdf_path = ROOT / "presentation/presentation.pdf"
     document = pymupdf.open(pdf_path)
     assert len(document) == 12, "Expected 12 presentation pages"
+    assert document.metadata["author"] == "Yu Wang", "Incorrect PDF author"
+    title_text = document[0].get_text()
+    for required in ("Yu Wang", "Sofia University", "Artificial Intelligence", "December 2026"):
+        assert required in title_text, f"Missing title information: {required}"
     directory = ROOT / "results/pdf_pages"
     directory.mkdir(exist_ok=True)
     pages = []
@@ -69,9 +73,9 @@ def check_pdf() -> Dict[str, Any]:
             target = link.get("uri") or link.get("file")
             if target:
                 links.append(target)
-                if not target.startswith(("http://", "https://")):
-                    local = target.removeprefix("file:")
-                    assert (pdf_path.parent / unquote(local)).resolve().exists(), f"Broken PDF source action: {target}"
+                assert target.startswith("https://"), f"Non-HTTPS PDF link: {target}"
+            else:
+                assert link["kind"] == pymupdf.LINK_GOTO, f"Unsupported PDF action: {link}"
         all_links.extend(links)
         pages.append({"slide": page_index+1, "width": page.rect.width, "height": page.rect.height,
                       "text_spans": len(spans), "out_of_bounds": violations, "links": links})
@@ -79,9 +83,19 @@ def check_pdf() -> Dict[str, Any]:
     for tile_index, tile in enumerate(tiles):
         sheet.paste(tile, ((tile_index % 3)*660, (tile_index // 3)*390))
     sheet.save(ROOT / "results/pdf_contact_sheet.png")
-    assert any("policy_gradient.py" in target for target in all_links), "Missing local project source link"
+    project_url = "https://github.com/cedricwangyu/ai-hw-fall-26"
+    required_links = {
+        "source": f"{project_url}/tree/main/mrp",
+        "analysis": f"{project_url}/blob/main/mrp/docs/theoretical_analysis.md",
+        "results": f"{project_url}/tree/main/mrp/results",
+        "media": f"{project_url}/tree/main/mrp/results/mujoco_training",
+    }
+    for label, target in required_links.items():
+        assert target in all_links, f"Missing public {label} link: {target}"
     assert any("github.com/deepseek-ai/DeepSeek-Math" in target for target in all_links)
-    return {"pages": pages, "has_local_source": True, "public_project_url": "pending", "rendered_pages": 12}
+    return {"pages": pages, "author": document.metadata["author"], "has_local_source": False,
+            "public_project_url": required_links["source"], "required_public_links": required_links,
+            "rendered_pages": 12}
 
 
 def reproducibility_check() -> Dict[str, Any]:
@@ -115,20 +129,30 @@ def main() -> None:
     durations = [int(value) for value in re.findall(r"^## Slide .*?\((\d+) seconds;", notes, re.MULTILINE)]
     assert len(durations) == 12 and sum(durations) == 600
     result: Dict[str, Any] = {"ascii_text_files_checked": len(paths), "local_markdown_links": "passed", "speaker_seconds": sum(durations), "pdf": check_pdf()}
+    validation_path = ROOT / "results/validation.json"
+    if validation_path.exists() and not arguments.reproduce:
+        previous = json.loads(validation_path.read_text(encoding="ascii"))
+        if "reproducibility" in previous:
+            result["reproducibility"] = previous["reproducibility"]
+            result["reproducibility_evidence"] = "Retained historical verification; not rerun during submission preparation."
     if arguments.reproduce:
         result["reproducibility"] = reproducibility_check()
     if arguments.check_links:
-        urls = set()
+        pdf_urls = {target for page in result["pdf"]["pages"] for target in page["links"]}
+        urls = set(pdf_urls)
         for path in paths:
             if path.suffix in {".md", ".tex"}:
                 urls.update(re.findall(r"https?://[^\s)\]}>`]+", path.read_text(encoding="ascii")))
         with ThreadPoolExecutor(max_workers=6) as pool:
             result["http_checks"] = list(pool.map(check_http, sorted(urls)))
+        result["pdf_http_failures"] = [entry for entry in result["http_checks"]
+                                       if entry["url"] in pdf_urls and not entry["accessible"]]
     (ROOT / "results/validation.json").write_text(json.dumps(result, indent=2)+"\n", encoding="ascii")
+    assert not result.get("pdf_http_failures"), f"Inaccessible PDF links: {result.get('pdf_http_failures')}"
     unresolved = [target for target in missing_local if not (ROOT / target.split(": ", 1)[0]).parent.joinpath(target.split(": ", 1)[1]).exists()]
     assert not unresolved, f"Missing local targets: {unresolved}"
     print(json.dumps({"text_files_checked": len(paths), "pdf_pages": 12, "speaker_seconds": 600,
-                      "reproduction": result.get("reproducibility", {}).get("same_seed_identical", "not requested"),
+                      "reproduction": result.get("reproducibility", {}).get("same_seed_identical", "not requested") if arguments.reproduce else "not requested; historical evidence retained when available",
                       "http_failures": [entry for entry in result.get("http_checks", []) if not entry["accessible"]]}, indent=2))
 
 

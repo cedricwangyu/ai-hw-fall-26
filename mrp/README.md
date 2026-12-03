@@ -1,5 +1,9 @@
 # From PPO to GRPO
 
+**[PDF Presentation: 12 slides, 10 minutes](https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/presentation/presentation.pdf)**
+
+Yu Wang | Sofia University | Artificial Intelligence | December 2026
+
 **A Theoretical and Algorithmic Study** for a graduate Artificial Intelligence
 Mini Research Problem. The project studies how group-based reward statistics can
 replace a learned value baseline, and what changes statistically and computationally.
@@ -200,14 +204,15 @@ scripts/              Artifact, language, hyperlink, and PDF validation
 
 ## Source link and submission status
 
-All source code is present locally in [src](src/). At the owner's request, no Git
-setup, commit, or remote publishing was performed. A public project GitHub URL is
-therefore **pending**. The PDF has a clickable relative local source link and a
-real official DeepSeek-Math link clearly identified as upstream, not this project.
-To meet the course's public-repository submission requirement later, set the
-project URL in [source_link.tex](presentation/source_link.tex) and recompile.
-No public URL or author identity is fabricated. A distribution license has not
-been selected on the owner's behalf.
+The project is publicly available on
+[GitHub](https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp), including
+[source code](src/) and the
+[submission PDF](https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/presentation/presentation.pdf).
+The PDF links to this repository, the theoretical analysis, experiment results,
+and MuJoCo media over HTTPS. The official DeepSeek-Math repository remains
+clearly identified as upstream, not this project's source. The public source
+link is configured in [source_link.tex](presentation/source_link.tex).
+A distribution license has not been selected on the owner's behalf.
 
 ## References
 

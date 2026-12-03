@@ -42,8 +42,10 @@ distinguishing it from ddof=1 and from unspecified conventions in the paper.
 Set standardized advantages to zero for exactly constant groups.
 Keep old/current/reference policies distinct; use exact categorical forward KL
 in the illustrative objective, and document the original sampled KL separately.
-No Git operations or fabricated source-code URL. A public project URL remains
-unavailable until supplied by the owner; local source links remain usable.
+The completed project is published at the owner's public
+[GitHub repository](https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp).
+Submission preparation updates public links and author information only;
+existing experiments, mathematical derivations, and conclusions are retained.
 
 ## Optional physical illustration
 

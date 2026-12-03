@@ -2,7 +2,8 @@
 
 Total planned speaking time: **600 seconds (10 minutes)**, excluding questions.
 All findings refer to the checked-in default experiment configuration. The public
-project URL is intentionally pending; do not identify upstream code as this project.
+project is available on [GitHub](https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp).
+The official DeepSeek-Math repository is separately identified as upstream.
 
 ## Slide 1 - Title (20 seconds; 0:00--0:20)
 
@@ -149,9 +150,8 @@ to their original sources; no novelty is claimed.
 
 These are clickable primary references. The accompanying repository contains
 full derivations, a modular NumPy implementation, exact and numerical tests,
-generated figures, and reproduction commands. The PDF currently links to local
-project source. The upstream DeepSeek repository is explicitly labeled upstream,
-not misrepresented as this study's code. A public project GitHub URL must be
-inserted before the eventual hosted course submission, once the owner chooses
-to publish. The central answer is that removing a critic trades learned value
+generated figures, and reproduction commands. The PDF links to public GitHub
+source, full theoretical analysis, experiment results, and MuJoCo media.
+The upstream DeepSeek repository is explicitly labeled upstream,
+not misrepresented as this study's code. The central answer is that removing a critic trades learned value
 prediction for group sampling and changes the statistical estimator.

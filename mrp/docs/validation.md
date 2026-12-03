@@ -1,6 +1,6 @@
 # Validation Record
 
-## Commands
+## Historical experiment and validation commands
 
 Run from the project root using the configured project virtual environment:
 
@@ -21,8 +21,8 @@ The machine-readable result is [validation.json](../results/validation.json).
 The generated [contact sheet](../results/pdf_contact_sheet.png) and individual
 page renders support visual inspection. Authored project text is ASCII English;
 PDF glyph encoding and third-party environment files are not treated as authored
-source text. No Git operations were performed after the owner's instruction to
-work locally.
+source text. Earlier experiments were completed locally; the finished project
+is now published in the owner's public GitHub repository.
 
 Tests cover exact categorical gradients, score identities, finite-sample mean
 scaling, LOO covariance, binary normalization, a direction counterexample,
@@ -42,7 +42,7 @@ by the validator's reproduction mode.
 The PDF was actually compiled with Tectonic 0.17.0. The final compilation completed
 without warnings. Automated checks require
 12 pages, 16:9 dimensions, nonblank text, no text outside physical page bounds,
-and valid relative local source links. These checks do not prove absence of all
+and valid source links (now public HTTPS links). These checks do not prove absence of all
 visual overlap. All pages were reviewed in the rendered contact sheet, with
 full-size checks of the covariance, numerical-results, and physical-illustration
 pages. The original trade-off table was replaced with the requested physical
@@ -166,12 +166,42 @@ package versions are in [requirements-lock.txt](../requirements-lock.txt).
 The experiment uses CPU only. Presentation metadata can change PDF binary bytes,
 so PDF byte identity is not asserted.
 
-## Submission requirements still pending
+## Final submission preparation
 
-The owner asked to defer Git. Consequently the public GitHub URL for this project
-and hosted PDF submission are not available. The final slide includes a real
-upstream GitHub link and a clickable local project source action, clearly labeled
-as different things. Before eventual submission, replace the local source macro
-in [source_link.tex](../presentation/source_link.tex) with the owner's real project
-URL and recompile. No fabricated URL is embedded. Author name and a distribution
-license are likewise not invented on the owner's behalf.
+The project is publicly available at
+[GitHub](https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp).
+The [submission PDF](https://github.com/cedricwangyu/ai-hw-fall-26/blob/main/mrp/presentation/presentation.pdf)
+identifies Yu Wang, Sofia University, Artificial Intelligence, December 2026;
+its PDF author metadata is Yu Wang. The source, theoretical analysis, experiment
+results, and MuJoCo media links are public HTTPS GitHub targets. Original paper
+references and the separately labeled official upstream repository are retained.
+The MuJoCo link opens the tracked media directory on GitHub, not an unhosted
+HTML viewer requiring GitHub Pages.
+
+Submission-only checks (no experiment or training reruns):
+
+```sh
+tectonic -k --keep-logs presentation/presentation.tex
+python scripts/validate_project.py --check-links
+```
+
+The rebuilt PDF passes 12-page, 16:9, nonblank-text, physical text-boundary,
+title-information, author-metadata, and required-public-link checks. Every
+external PDF annotation must use HTTPS and pass an actual GET request; local
+file actions are rejected. The 12 speaker-note sections still total 600 seconds.
+The slides retain TL;DR, literature review, methodology, mathematical derivations,
+results, and a clickable project source link. Existing numerical artifacts and
+trained models are reused unchanged. Historical reproducibility evidence is
+retained in the validation JSON and explicitly marked as not rerun during this
+submission preparation. The supplementary external-link limitation above remains
+documented. No distribution license has been selected on the owner's behalf.
+
+Final visual review covered the 12-page contact sheet and full-size title,
+GRPO-objective, and reference slides; no overlap, formula overflow, or truncation
+was observed. Slides 2--9 and 11 have identical extracted text and rendered
+pixels to the pre-submission PDF. Stored SHA-256 values for the original
+numerical CSV, summary, slide macros, and verification report still match,
+without rerunning experiments. Three in-memory negative checks confirmed that
+the PDF validator rejects local source actions, missing public project source
+links, and incorrect author metadata. All embedded PDF external URLs passed GET
+checks; the supplementary technical note outside the PDF remains inaccessible.

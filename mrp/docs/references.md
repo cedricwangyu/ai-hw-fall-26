@@ -75,9 +75,10 @@ records actual HTTP results rather than treating a blocked request as a fake sou
 - All code in this local project was written specifically for the categorical
   bandit illustration using NumPy, Matplotlib, and pytest. No original author
   implementation is copied or presented as a local experiment.
-- The local source is linked from the presentation using a relative PDF action.
-  A public URL for **this** project has not been supplied. It is explicitly
-  pending, not replaced by somebody else's repository or a fabricated URL.
+- The presentation links to the public
+   [project repository](https://github.com/cedricwangyu/ai-hw-fall-26/tree/main/mrp)
+   over HTTPS. This project source is explicitly distinguished from the official
+   upstream DeepSeek-Math repository.
 
 ## Claim attribution
 
