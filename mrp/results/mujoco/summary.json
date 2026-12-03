@@ -1,0 +1,141 @@
+{
+  "purpose": "Fixed-policy visualization only; no training, benchmark, or exact-gradient claim.",
+  "gymnasium": "1.0.0",
+  "mujoco": "3.2.7",
+  "numpy": "1.26.4",
+  "seed": 2201,
+  "requested_pendulum_horizon": 160,
+  "environments": {
+    "InvertedPendulum-v5": {
+      "seed": 2201,
+      "group_size": 4,
+      "dt": 0.04,
+      "noise_std": 0.32,
+      "identical_full_initial_state": true,
+      "trajectories": [
+        {
+          "trajectory": 1,
+          "steps": 160,
+          "return": 160.0,
+          "terminated": false,
+          "truncated": true,
+          "centered": 45.75,
+          "loo": 61.0,
+          "standardized": 0.8880252173149321
+        },
+        {
+          "trajectory": 2,
+          "steps": 103,
+          "return": 102.0,
+          "terminated": true,
+          "truncated": false,
+          "centered": -12.25,
+          "loo": -16.333333333333332,
+          "standardized": -0.23777724398050099
+        },
+        {
+          "trajectory": 3,
+          "steps": 160,
+          "return": 160.0,
+          "terminated": false,
+          "truncated": true,
+          "centered": 45.75,
+          "loo": 61.0,
+          "standardized": 0.8880252173149321
+        },
+        {
+          "trajectory": 4,
+          "steps": 36,
+          "return": 35.0,
+          "terminated": true,
+          "truncated": false,
+          "centered": -79.25,
+          "loo": -105.66666666666667,
+          "standardized": -1.5382731906493634
+        }
+      ],
+      "centered_gradient": [
+        -498.04200827644524
+      ],
+      "loo_gradient": [
+        -664.0560110352603
+      ],
+      "centered_loo_identity_max_error": 0.0,
+      "media": {
+        "encoded_frames": 81,
+        "simulation_seconds": 6.3999999999999515,
+        "playback_speed": 1.0,
+        "nominal_fps": 12.5,
+        "final_frames_held_after_episode_end": true
+      },
+      "wall_seconds": 2.767012334
+    },
+    "Reacher-v5": {
+      "seed": 2201,
+      "group_size": 4,
+      "dt": 0.02,
+      "noise_std": 0.12,
+      "identical_full_initial_state": true,
+      "trajectories": [
+        {
+          "trajectory": 1,
+          "steps": 50,
+          "return": -4.326444873928907,
+          "terminated": false,
+          "truncated": true,
+          "centered": 0.24632892093163417,
+          "loo": 0.3284385612421789,
+          "standardized": 1.2240267395874627
+        },
+        {
+          "trajectory": 2,
+          "steps": 50,
+          "return": -4.685331246767804,
+          "terminated": false,
+          "truncated": true,
+          "centered": -0.11255745190726252,
+          "loo": -0.1500766025430167,
+          "standardized": -0.5593063549064814
+        },
+        {
+          "trajectory": 3,
+          "steps": 50,
+          "return": -4.839288225087333,
+          "terminated": false,
+          "truncated": true,
+          "centered": -0.266514430226791,
+          "loo": -0.3553525736357213,
+          "standardized": -1.324330037454466
+        },
+        {
+          "trajectory": 4,
+          "steps": 50,
+          "return": -4.440030833658121,
+          "terminated": false,
+          "truncated": true,
+          "centered": 0.13274296120242024,
+          "loo": 0.17699061493656032,
+          "standardized": 0.6596096527734892
+        }
+      ],
+      "centered_gradient": [
+        7.719922448220783,
+        -3.127924888206068
+      ],
+      "loo_gradient": [
+        10.293229930961044,
+        -4.1705665176080915
+      ],
+      "centered_loo_identity_max_error": 8.881784197001252e-16,
+      "media": {
+        "encoded_frames": 52,
+        "simulation_seconds": 1.0000000000000007,
+        "playback_speed": 0.5,
+        "nominal_fps": 25.0,
+        "final_frames_held_after_episode_end": true
+      },
+      "wall_seconds": 2.2815037499999997
+    }
+  },
+  "total_wall_seconds": 5.208536458
+}

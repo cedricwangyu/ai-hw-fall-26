@@ -1,0 +1,28 @@
+{
+  "InvertedPendulum-v5": {
+    "same_seed_all_trajectory_arrays_identical": true,
+    "full_initial_states_identical": true,
+    "gif_frames": 81,
+    "changed_simulator_pixels_by_trajectory": [
+      7390,
+      8011,
+      7965,
+      6706
+    ],
+    "mp4_decoded": true,
+    "sample_centered_loo_identity": true
+  },
+  "Reacher-v5": {
+    "same_seed_all_trajectory_arrays_identical": true,
+    "full_initial_states_identical": true,
+    "gif_frames": 51,
+    "changed_simulator_pixels_by_trajectory": [
+      3147,
+      3198,
+      3147,
+      3204
+    ],
+    "mp4_decoded": true,
+    "sample_centered_loo_identity": true
+  }
+}

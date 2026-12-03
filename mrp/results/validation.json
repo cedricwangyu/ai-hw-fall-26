@@ -1,0 +1,146 @@
+{
+  "ascii_text_files_checked": 80,
+  "local_markdown_links": "passed",
+  "speaker_seconds": 600,
+  "pdf": {
+    "pages": [
+      {
+        "slide": 1,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 10,
+        "out_of_bounds": [],
+        "links": []
+      },
+      {
+        "slide": 2,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 78,
+        "out_of_bounds": [],
+        "links": []
+      },
+      {
+        "slide": 3,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 28,
+        "out_of_bounds": [],
+        "links": [
+          "https://link.springer.com/article/10.1007/BF00992696",
+          "https://proceedings.mlr.press/v37/schulman15.html",
+          "https://arxiv.org/abs/1506.02438",
+          "https://arxiv.org/abs/1707.06347",
+          "https://arxiv.org/abs/2402.03300",
+          "https://arxiv.org/abs/2402.14740"
+        ]
+      },
+      {
+        "slide": 4,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 105,
+        "out_of_bounds": [],
+        "links": [
+          "https://link.springer.com/article/10.1007/BF00992696"
+        ]
+      },
+      {
+        "slide": 5,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 147,
+        "out_of_bounds": [],
+        "links": [
+          "https://proceedings.mlr.press/v37/schulman15.html",
+          "https://arxiv.org/abs/1707.06347",
+          "https://arxiv.org/abs/1506.02438"
+        ]
+      },
+      {
+        "slide": 6,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 112,
+        "out_of_bounds": [],
+        "links": [
+          "https://arxiv.org/html/2402.03300v3"
+        ]
+      },
+      {
+        "slide": 7,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 161,
+        "out_of_bounds": [],
+        "links": [
+          "https://arxiv.org/abs/2402.14740"
+        ]
+      },
+      {
+        "slide": 8,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 156,
+        "out_of_bounds": [],
+        "links": []
+      },
+      {
+        "slide": 9,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 44,
+        "out_of_bounds": [],
+        "links": []
+      },
+      {
+        "slide": 10,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 55,
+        "out_of_bounds": [],
+        "links": [
+          "../results/mujoco_training/index.html"
+        ]
+      },
+      {
+        "slide": 11,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 23,
+        "out_of_bounds": [],
+        "links": []
+      },
+      {
+        "slide": 12,
+        "width": 453.5400085449219,
+        "height": 255.1199951171875,
+        "text_spans": 44,
+        "out_of_bounds": [],
+        "links": [
+          "https://link.springer.com/article/10.1007/BF00992696",
+          "https://proceedings.mlr.press/v37/schulman15.html",
+          "https://arxiv.org/abs/1506.02438",
+          "https://arxiv.org/abs/1707.06347",
+          "https://arxiv.org/abs/2402.03300",
+          "https://arxiv.org/abs/2402.14740",
+          "../src/policy_gradient.py",
+          "../docs/theoretical_analysis.md",
+          "https://github.com/deepseek-ai/DeepSeek-Math"
+        ]
+      }
+    ],
+    "has_local_source": true,
+    "public_project_url": "pending",
+    "rendered_pages": 12
+  },
+  "reproducibility": {
+    "same_seed_identical": true,
+    "sha256": {
+      "metrics.csv": "dc0de1b8d93da1215e88d13850dab3e6f19eae088fb46fc7f6e4f7cc84036ba0",
+      "summary.json": "1e50571b54287f36c377d7cdd05420837c39f8f730e1865e16dea8c27ed699d7",
+      "slide_metrics.tex": "1746cfaeccabbace1d734609ca3e60e73b26b50a3207fca3de3a4e4ac16eff28",
+      "verification.md": "1864d34ada0e7e91d6091c10ece73eebaff52511dac7e142dab9a8d70b201434"
+    }
+  }
+}

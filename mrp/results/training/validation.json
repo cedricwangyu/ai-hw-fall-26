@@ -1,0 +1,21 @@
+{
+  "training_runs": 1540,
+  "seeds_per_setting": 20,
+  "equal_reward_budgets": true,
+  "all_actor_runs_changed_parameters": true,
+  "ppo_critic_updated_grpo_has_no_critic": true,
+  "maximum_exact_evaluation_error": 0.0,
+  "maximum_compensated_centered_loo_error": 8.881784197001252e-16,
+  "reproduction": {
+    "all_csv_json_report_bytes_identical": true,
+    "all_raw_training_arrays_identical": true,
+    "sha256": {
+      "runs.csv": "d9594f2bdaee056a3458e4ef5bcaa9496108ca458901f7282d471e1fb6edc42a",
+      "curves.csv": "311979f16c160ac778249c7421c67ff789384ba0bb246b95364f946cc9cf409a",
+      "final_metrics.csv": "13331deebd5832893e74812d296cedff3ff77fd609fa031581a60b1b8bbf69e3",
+      "summary.json": "4cd9b05d314079562b6285aa1231d8f37af4e9a566760891c9fdd78e1d4cc7a6",
+      "report.md": "edece68d87dfc984b80aaec7f4d73427aaab6672750709c72c666abc6e3aad98",
+      "slide_metrics.tex": "deceac4b86ad198f677fb9569a1758850a01db89e32df95dea1e03c7ece6a6ec"
+    }
+  }
+}

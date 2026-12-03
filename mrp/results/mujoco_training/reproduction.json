@@ -1,0 +1,36 @@
+{
+  "trained_runs": 12,
+  "checkpoints_reloaded": 24,
+  "held_out_episode_evaluations_replayed": 480,
+  "every_recorded_test_return_exactly_reproduced": true,
+  "all_actors_changed_and_ppo_critics_changed": true,
+  "paired_initial_actor_weights_identical": true,
+  "same_state_grouped_training_episodes": 6456,
+  "exact_environment_budgets_including_discarded_groups": true,
+  "media": {
+    "InvertedPendulum-v5": {
+      "frames": 101,
+      "changed_simulator_pixels": [
+        3097,
+        5629,
+        3097,
+        8145
+      ],
+      "mp4_decoded": true
+    },
+    "Reacher-v5": {
+      "frames": 26,
+      "changed_simulator_pixels": [
+        2346,
+        2910,
+        2346,
+        3139
+      ],
+      "mp4_decoded": true
+    }
+  },
+  "full_training_reproduction": {
+    "all_final_actor_tensors_exactly_identical": true,
+    "evaluations_curves_report_macros_byte_identical": true
+  }
+}

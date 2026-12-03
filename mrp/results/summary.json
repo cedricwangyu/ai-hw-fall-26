@@ -1,0 +1,148 @@
+{
+  "seed": 2201,
+  "groups_per_configuration": 100000,
+  "group_sizes": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "python": "3.9.6",
+  "numpy": "1.26.4",
+  "matplotlib": "3.9.4",
+  "probabilities": [
+    0.2,
+    0.29999999999999993,
+    0.5
+  ],
+  "gradient": [
+    -0.45999999999999996,
+    -0.38999999999999985,
+    0.8500000000000001
+  ],
+  "standardized_G2_exact_mean": [
+    -0.16,
+    -0.08999999999999997,
+    0.24999999999999997
+  ],
+  "standardized_G2_exact_covariance": [
+    [
+      0.05439999999999999,
+      -0.044399999999999995,
+      -0.010000000000000002
+    ],
+    [
+      -0.044399999999999995,
+      0.0969,
+      -0.052499999999999984
+    ],
+    [
+      -0.010000000000000002,
+      -0.052499999999999984,
+      0.062499999999999986
+    ]
+  ],
+  "standardized_G2_exact_cosine": 0.9936492323502729,
+  "equal_group_gradient_norms": {
+    "reinforce": 0.02160246899469287,
+    "centered": 0.0,
+    "loo": 0.0,
+    "standardized": 0.0
+  },
+  "loo_covariance_checks": [
+    {
+      "scenario": "multilevel",
+      "group_size": 2,
+      "covariance_max_abs_error": 0.0008879704797063459
+    },
+    {
+      "scenario": "multilevel",
+      "group_size": 4,
+      "covariance_max_abs_error": 0.00033666393330589184
+    },
+    {
+      "scenario": "multilevel",
+      "group_size": 8,
+      "covariance_max_abs_error": 0.0002534577732257043
+    },
+    {
+      "scenario": "multilevel",
+      "group_size": 16,
+      "covariance_max_abs_error": 6.354369243519176e-05
+    },
+    {
+      "scenario": "multilevel",
+      "group_size": 32,
+      "covariance_max_abs_error": 1.7321189470991677e-05
+    },
+    {
+      "scenario": "multilevel",
+      "group_size": 64,
+      "covariance_max_abs_error": 9.117703878997081e-06
+    },
+    {
+      "scenario": "continuous",
+      "group_size": 2,
+      "covariance_max_abs_error": 0.006353240336215982
+    },
+    {
+      "scenario": "continuous",
+      "group_size": 4,
+      "covariance_max_abs_error": 0.0006971244857019165
+    },
+    {
+      "scenario": "continuous",
+      "group_size": 8,
+      "covariance_max_abs_error": 0.00047337851305684353
+    },
+    {
+      "scenario": "continuous",
+      "group_size": 16,
+      "covariance_max_abs_error": 0.00011682090580001497
+    },
+    {
+      "scenario": "continuous",
+      "group_size": 32,
+      "covariance_max_abs_error": 8.443122032741543e-05
+    },
+    {
+      "scenario": "continuous",
+      "group_size": 64,
+      "covariance_max_abs_error": 2.614909426225734e-05
+    },
+    {
+      "scenario": "binary",
+      "group_size": 2,
+      "covariance_max_abs_error": 0.0002186652866525418
+    },
+    {
+      "scenario": "binary",
+      "group_size": 4,
+      "covariance_max_abs_error": 6.233354625211074e-05
+    },
+    {
+      "scenario": "binary",
+      "group_size": 8,
+      "covariance_max_abs_error": 5.3742533630693305e-05
+    },
+    {
+      "scenario": "binary",
+      "group_size": 16,
+      "covariance_max_abs_error": 8.316765415918113e-06
+    },
+    {
+      "scenario": "binary",
+      "group_size": 32,
+      "covariance_max_abs_error": 2.583281454298492e-06
+    },
+    {
+      "scenario": "binary",
+      "group_size": 64,
+      "covariance_max_abs_error": 1.7534035224600294e-06
+    }
+  ],
+  "max_abs_z_over_verified_means": 2.5774264453136553,
+  "uncertainty": "Pointwise normal 95% component intervals across independent groups; no simultaneous-coverage claim."
+}

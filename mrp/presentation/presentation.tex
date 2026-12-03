@@ -1,0 +1,359 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{amsmath,amssymb,array,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{lmodern}
+\definecolor{Ink}{HTML}{223038}
+\definecolor{Teal}{HTML}{147D73}
+\definecolor{Rust}{HTML}{B54538}
+\definecolor{Mist}{HTML}{EFF5F4}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{frametitle}{fg=Ink}
+\setbeamercolor{block title}{fg=Teal,bg=Mist}
+\setbeamercolor{block body}{fg=Ink,bg=Mist}
+\setbeamercolor{alerted text}{fg=Rust}
+\setbeamercolor{footline}{fg=Ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\small\textbullet}
+\setbeamertemplate{footline}{\hspace{0.5cm}\scriptsize PPO to GRPO\hfill Theoretical and Algorithmic Study\hfill\insertframenumber/\inserttotalframenumber\hspace{0.5cm}\vspace{0.2cm}}
+\setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdftitle={From PPO to GRPO: A Theoretical and Algorithmic Study},pdfauthor={}}
+\input{source_link.tex}
+\input{../results/slide_metrics.tex}
+\input{../results/training/slide_metrics.tex}
+\input{../results/mujoco_training/slide_metrics.tex}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\source}[1]{\par\vspace{0.1cm}{\tiny\color{Teal}#1}}
+\title{From PPO to GRPO}
+\subtitle{A Theoretical and Algorithmic Study}
+\date{Graduate Artificial Intelligence\quad Mini Research Problem}
+
+\begin{document}
+
+\begin{frame}
+\vspace{0.45cm}
+{\color{Teal}\small POLICY OPTIMIZATION / STATISTICAL ESTIMATION}\par
+\vspace{0.4cm}
+{\fontsize{31}{36}\selectfont\bfseries From PPO to GRPO}\par
+\vspace{0.25cm}
+{\Large A Theoretical and Algorithmic Study}\par
+\vspace{0.65cm}
+{\large What changes when a group replaces the critic?}\par
+\vspace{0.8cm}
+\rule{\textwidth}{0.5pt}\par
+\small Graduate Artificial Intelligence\hfill Mini Research Problem
+\source{Categorical analysis plus actual bandit and MuJoCo training. No LLM fine-tuning or universal ranking claims.}
+\end{frame}
+
+\begin{frame}{TL;DR: removing the critic changes the estimator}
+\begin{columns}[T,onlytextwidth]
+\column{0.31\textwidth}
+\textbf{Motivation}\par\medskip
+A learned prefix-value model can be expensive in LLM reinforcement learning.
+\par\medskip
+GRPO uses repeated solutions to the \emph{same question} instead.
+\column{0.32\textwidth}
+\textbf{Main idea}\par\medskip
+Separate two operations:
+\[
+R_i\;\longrightarrow\;R_i-\bar R
+\]
+\[
+\longrightarrow\;\frac{R_i-\bar R}{s_G}.
+\]
+Self-inclusion and random scaling have different effects.
+\column{0.32\textwidth}
+\textbf{Results}\par\medskip
+Centering: $\E C_G=(1-1/G)g$.
+\par\medskip
+LOO: $\E U_G=g$.
+\par\medskip
+Standardization can rotate the \emph{expected} gradient.
+\end{columns}
+\vspace{0.12cm}
+\begin{block}{Actually verified, not a model-quality benchmark}
+At $G=2$: MC scale $\CenteredScale\pm\CenteredSE$ (SE) for centering;
+$\LOOScale\pm\LOOSE$ for LOO. Exact direction counterexample: cosine $\ExactCosine$.
+\end{block}
+\source{Project re-derivations and seeded verification; established methods are not claimed as novel.}
+\end{frame}
+
+\begin{frame}{One chain of questions, two separate design problems}
+\begin{tikzpicture}[node distance=0.28cm,>=Latex,every node/.style={font=\small}]
+\node[draw=Teal,align=center,text width=2.2cm,minimum height=0.9cm] (reinforce) {REINFORCE\\Unbiased score estimates};
+\node[draw=Teal,align=center,text width=2.2cm,minimum height=0.9cm,right=of reinforce] (trpo) {TRPO $\to$ PPO\\Conservative updates};
+\node[draw=Teal,align=center,text width=2.2cm,minimum height=0.9cm,right=of trpo] (gae) {Value + GAE\\Variance / credit};
+\node[draw=Rust,align=center,text width=2.2cm,minimum height=0.9cm,right=of gae] (grpo) {GRPO / RLOO\\Group statistics};
+\draw[->] (reinforce)--(trpo);\draw[->] (trpo)--(gae);\draw[->] (gae)--(grpo);
+\end{tikzpicture}
+\vspace{0.5cm}
+\begin{itemize}
+\item Why clip a surrogate, and what does a critic actually estimate?
+\item Can same-context rewards replace that critic without changing the gradient?
+\item How do finite groups, random normalization, and sampling costs interact?
+\end{itemize}
+\vspace{0.2cm}
+\small Williams (1992); TRPO (2015); GAE (ICLR 2016, preprint 2015); PPO (2017);
+DeepSeekMath / GRPO (2024); RLOO for RLHF (2024).
+\source{\href{https://link.springer.com/article/10.1007/BF00992696}{Williams};
+\href{https://proceedings.mlr.press/v37/schulman15.html}{TRPO};
+\href{https://arxiv.org/abs/1506.02438}{GAE};
+\href{https://arxiv.org/abs/1707.06347}{PPO};
+\href{https://arxiv.org/abs/2402.03300}{GRPO};
+\href{https://arxiv.org/abs/2402.14740}{RLOO}. Arrows show the argument, not strict chronology.}
+\end{frame}
+
+\begin{frame}{Baseline invariance needs independence from the action}
+\small
+Fixed context $x$, iid responses, parameter-independent rewards, common support,
+and differentiation under the expectation:
+\[
+\mu(\theta)=\E R,\qquad S=\nabla_\theta\log\pi_\theta(A\mid x),\qquad
+\E S=0,\qquad g=\nabla\mu=\E[RS].
+\]
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+\textbf{An independent baseline}
+\[
+\E[(R-b)S]=g\quad\text{if }\E[bS]=0.
+\]
+In an MDP, $A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)$.
+\par\medskip
+The critic approximates expected future return at each state or prefix.
+\column{0.48\textwidth}
+\textbf{A fitted or shared-sample baseline}
+\[
+b=\bar R\ \text{contains }R_i\quad\Rightarrow\quad
+\E[\bar R S_i]\ne0.
+\]
+The usual invariance argument cannot simply be reused.
+\par\medskip
+Even the mean reward is not always the variance-optimal scalar baseline.
+\end{columns}
+\vspace{0.35cm}
+\alert{Unbiasedness is a property of the joint estimator, not a label attached to a baseline.}
+\source{\href{https://link.springer.com/article/10.1007/BF00992696}{Williams (1992)}; score-function derivation and assumptions in theoretical\_analysis.md.}
+\end{frame}
+
+\begin{frame}{TRPO to PPO: discourage large updates, estimate advantages}
+\small
+\[
+\rho_t=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\rm old}(a_t\mid s_t)},\qquad
+\text{TRPO: }\max_\theta\E_{\rm old}[\rho_t\widehat A_t]\quad
+\text{s.t. }\E_{s\sim d_{\rm old}}D_{\rm KL}(\pi_{\rm old}\|\pi_\theta)\le\delta.
+\]
+\[
+\text{PPO: }L^{\rm clip}=\E_{\rm old}\!\left[
+\min\!\left(\rho_t\widehat A_t,\clip(\rho_t,1-\epsilon,1+\epsilon)\widehat A_t\right)\right].
+\]
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+\textbf{Update control}\par\medskip
+Clipping removes incentive for overly favorable ratio changes.
+\par\medskip
+It is a lower bound on the \emph{unclipped surrogate}, not on actual return.
+\column{0.48\textwidth}
+\textbf{Conventional actor-critic estimation}
+\[
+\widehat A_t^{\rm GAE}=\sum_{l\ge0}(\gamma\lambda)^l\delta_{t+l},
+\]
+\[
+\delta_t=r_t+\gamma V_\psi(s_{t+1})-V_\psi(s_t).
+\]
+$L_V=\E[(V_\psi-\widehat V)^2]$ adds training work.
+\end{columns}
+\vspace{0.25cm}
+\alert{PPO clipping does not enforce a KL trust region. A critic is conventional, not required by clipping.}
+\source{\href{https://proceedings.mlr.press/v37/schulman15.html}{TRPO (2015)};
+\href{https://arxiv.org/abs/1707.06347}{PPO (2017), Eq. (7)};
+\href{https://arxiv.org/abs/1506.02438}{GAE (2016), Eq. (16)}.}
+\end{frame}
+
+\begin{frame}{GRPO: group rewards replace learned prefix values}
+\small
+\begin{tikzpicture}[node distance=0.38cm,>=Latex,every node/.style={font=\small}]
+\node[draw=Teal,align=center,text width=2cm,minimum height=0.8cm] (old) {Old policy\\sample $G$ responses};
+\node[draw=Teal,align=center,text width=2.2cm,minimum height=0.8cm,right=of old] (reward) {Sequence rewards\\$R_1,\ldots,R_G$};
+\node[draw=Teal,align=center,text width=2.2cm,minimum height=0.8cm,right=of reward] (group) {Group statistics\\$\widehat A_i=(R_i-\bar R)/s_G$};
+\node[draw=Rust,align=center,text width=2.2cm,minimum height=0.8cm,right=of group] (update) {Current policy\\clipped token update};
+\draw[->] (old)--(reward);\draw[->] (reward)--(group);\draw[->] (group)--(update);
+\end{tikzpicture}
+\vspace{0.15cm}
+\[
+\frac1G\sum_i\frac1{|o_i|}\sum_t
+\left[\min\{\rho_{i,t}\widehat A_i,\clip(\rho_{i,t},1-\epsilon,1+\epsilon)\widehat A_i\}
+-\beta\widehat k_{i,t}\right].
+\]
+\begin{itemize}
+\item \textbf{Old}: sampling and frozen denominator. \textbf{Current}: optimized numerator.
+\item \textbf{Reference}: frozen KL anchor, distinct from old; may refresh between outer iterations.
+\item Outcome reward is sequence-level; ratio and optimization are token-level.
+\item Original proxy: $\widehat k=e^z-z-1$, $z=\log\pi_{\rm ref}-\log\pi_\theta$.
+Its value is unbiased for forward KL under \emph{current}-policy sampling only.
+\end{itemize}
+\source{\href{https://arxiv.org/html/2402.03300v3}{DeepSeekMath (2024), Sections 4.1.1--4.1.2, Eqs. (3)--(4)}.
+Our one-token illustration uses exact categorical forward KL instead.}
+\end{frame}
+
+\begin{frame}{Self-inclusion causes exact finite-sample shrinkage}
+\small
+\[
+C_G=\frac1G\sum_i(R_i-\bar R)S_i,\qquad
+U_G=\frac1G\sum_i(R_i-\bar R_{-i})S_i,\quad G\ge2.
+\]
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+\textbf{Expectation-level derivation}
+\[
+\E[\bar R S_i]=\frac1G\E[R_iS_i]
++\frac1G\sum_{j\ne i}\E R_j\E S_i=\frac gG.
+\]
+\[
+\boxed{\E C_G=(1-1/G)g,\quad\E U_G=g.}
+\]
+\column{0.48\textwidth}
+\textbf{Sample-level identity}
+\[
+R_i-\bar R_{-i}=\frac G{G-1}(R_i-\bar R)
+\]
+\[
+\boxed{C_G=\frac{G-1}{G}U_G.}
+\]
+Centering correction only.
+\end{columns}
+\vspace{0.05cm}
+With $X=(R-\mu)S$ and $M=\E SS^\top$:
+\[
+\Cov(U_G)=\frac{\Cov(X)}G+
+\frac{\sigma^2M+gg^\top}{G(G-1)}.
+\]
+\source{Project re-derivation and exact enumeration. LOO is established; see
+\href{https://arxiv.org/abs/2402.14740}{Ahmadian et al. (2024)} for its RLHF use. No novelty claim.}
+\end{frame}
+
+\begin{frame}{Normalization preserves each group's direction, not its mean}
+\small
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\[
+T_G=C_G/s_G\ (s_G>0),\qquad T_G=0\ (s_G=0),\qquad
+s_G^2=\frac1G\sum_i(R_i-\bar R)^2.
+\]
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\textbf{Exact multilevel counterexample, $G=2$}\par\medskip
+$p=(0.2,0.3,0.5)$, $R=(0,1,4)$:
+\[
+g=(-0.46,-0.39,0.85),
+\]
+\[
+\E T_2=(-0.16,-0.09,0.25).
+\]
+Cosine $=\ExactCosine<1$: not a scalar correction.
+\par\medskip
+$T_2=\tfrac12\operatorname{sgn}(R_1-R_2)(S_1-S_2)$.
+\column{0.46\textwidth}
+\textbf{Limits and special cases}\par\medskip
+Fixed context: $T_G\to g/\sigma$ a.s., if $\sigma>0$ and suitable moments exist.
+\par\medskip
+Across contexts: $\E_x[g(x)/\sigma(x)]$ changes question weights; generally not the raw-return gradient.
+\par\medskip
+Binary rewards: expected direction is preserved, but all-equal groups occur with probability
+$q^G+(1-q)^G$.
+\end{columns}
+\source{Project derivations. ddof=0 and zero-group handling are explicit project conventions.
+Expectation convergence additionally needs uniform integrability.}
+\end{frame}
+
+\begin{frame}{From estimator checks to actual policy training}
+\begin{columns}[T,onlytextwidth]
+\column{0.64\textwidth}
+\includegraphics[width=\linewidth]{../results/training/training_slide.pdf}
+\column{0.32\textwidth}
+\small\textbf{Real parameter updates}\par\medskip
+\TrainingSeeds\ seeds; \TrainingBudget\ reward samples per run.
+\par\medskip
+\TrainingRuns\ runs: three reward settings, group sizes and rate sensitivity.
+\par\medskip
+PPO-style fits a scalar critic; GRPO-style has none.
+\par\medskip
+Multilevel final means:\par
+PPO-style \TrainingPPOFinal;\par
+GRPO-style \TrainingGRPOFinal.
+\end{columns}
+\vspace{0.1cm}
+\small Fixed-policy $G=2$ checks: centered scale $\CenteredScale$; LOO $\LOOScale$.
+LR-compensated centering matches LOO training.
+\source{Bands: pointwise 95\% normal intervals across seeds. Estimators: 1 step/batch, no KL; clipped: 4 epochs, beta=0.02.
+Equal reward budgets do not mean equal optimizer work. One-step illustrations, not full PPO/GRPO replications.}
+\end{frame}
+
+\begin{frame}{Actual MuJoCo training, not fixed-policy rollouts}
+\begin{columns}[T,onlytextwidth]
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{../results/mujoco_training/learning_curves.pdf}
+\column{0.29\textwidth}
+\small\textbf{Trained neural policies}\par\medskip
+\MuJoCoSeeds\ training seeds;\par
+\MuJoCoBudget\ transitions/run.
+\par\medskip
+Held-out final means:\par
+Pendulum: \PendulumPPO{} / \PendulumGrouped.\par
+Reacher: \ReacherPPO{} / \ReacherGrouped.
+\par\medskip
+PPO / GRPO-style; 20 test resets per model.
+\par\medskip
+\href{run:../results/mujoco_training/index.html}{\color{Teal}\textbf{Open before/after videos}}
+\end{columns}
+\vspace{0.12cm}
+\small\alert{Pendulum cap: 200 steps. Reacher improves modestly; not claimed solved.}
+\source{SB3 PPO + GAE vs critic-free grouped-outcome continuous-control adaptation (beta=0), not original token GRPO.
+Bands: training-seed SD. Same interactions, different objectives/optimizer work; no universal efficiency ranking.}
+\end{frame}
+
+\begin{frame}{Conclusion: separate update control from estimator design}
+\begin{enumerate}
+\item PPO's clipping and its conventional critic solve different problems.
+\medskip
+\item Group centering has an exact $1-1/G$ shrinkage; LOO corrects it, with a quantifiable variance cost.
+\medskip
+\item Standardization is a random, distribution-dependent weighting, not just removal of that shrinkage.
+\end{enumerate}
+\vspace{0.3cm}
+\begin{block}{Scope boundary}
+The proofs concern iid, fixed-context, on-policy, unclipped score estimators.
+They are not global guarantees for token-level, length-weighted, clipped GRPO
+with changing policies and KL regularization.
+\end{block}
+\small Next questions: cross-context reweighting, variable response lengths, and correlated sampling.
+\source{No algorithmic novelty, universal ranking, or convergence claim is made. Full assumptions and derivations accompany the source.}
+\end{frame}
+
+\begin{frame}{References and source code}
+\footnotesize
+\begin{itemize}
+\item Williams (1992). \emph{Simple statistical gradient-following algorithms for connectionist reinforcement learning.}
+\href{https://link.springer.com/article/10.1007/BF00992696}{Machine Learning / DOI}.
+\item Schulman et al. (2015). \emph{Trust Region Policy Optimization.}
+\href{https://proceedings.mlr.press/v37/schulman15.html}{ICML / PMLR}.
+\item Schulman et al. (2016; preprint 2015). \emph{High-Dimensional Continuous Control Using Generalized Advantage Estimation.}
+\href{https://arxiv.org/abs/1506.02438}{ICLR / arXiv}.
+\item Schulman et al. (2017). \emph{Proximal Policy Optimization Algorithms.}
+\href{https://arxiv.org/abs/1707.06347}{arXiv:1707.06347}.
+\item Shao et al. (2024). \emph{DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.}
+\href{https://arxiv.org/abs/2402.03300}{arXiv:2402.03300}.
+\item Ahmadian et al. (2024). \emph{Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs.}
+\href{https://arxiv.org/abs/2402.14740}{arXiv:2402.14740}.
+\end{itemize}
+\vspace{0.15cm}
+\ProjectSourceLink\quad $\vert$\quad
+\href{run:../docs/theoretical_analysis.md}{Full analysis and proofs}\par
+\medskip
+\scriptsize\ProjectSourceStatus\par
+\href{https://github.com/deepseek-ai/DeepSeek-Math}{Official upstream DeepSeek-Math repository (not this project's source)}.
+\end{frame}
+
+\end{document}
